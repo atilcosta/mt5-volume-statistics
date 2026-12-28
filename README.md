@@ -1,24 +1,24 @@
-# Estatística de Volume MT5
+# MT5 Volume Statistics
 
-Indicador MetaTrader 5 que calcula e exibe:
+MetaTrader 5 indicator that calculates and displays:
 
-- O Z-score do VFL (`CLV x volume`), usando volume de ticks por padrão.
-- O Z-score do delta BUY-SELL, calculado a partir dos ticks classificados pelo broker.
-- Os níveis críticos da distribuição normal para o `AlfaTeste` informado.
+- The VFL Z-score (`CLV x volume`), using tick volume by default.
+- The BUY-SELL delta Z-score, calculated from ticks classified by the broker.
+- Critical values from the normal distribution for the configured `AlfaTeste`.
 
-## Instalação
+## Installation
 
-Copie `ESTATISTICA_VOLUME_OTIMIZADO.mq5` para `MQL5/Indicators` na pasta de dados do MetaTrader 5 e compile o arquivo pelo MetaEditor.
+Copy `ESTATISTICA_VOLUME_OTIMIZADO.mq5` to `MQL5/Indicators` in your MetaTrader 5 data folder, then compile it in MetaEditor.
 
-## Parâmetros principais
+## Main parameters
 
-- `JanelaEstatistica`: número máximo de observações usadas para o Z-score.
-- `AlfaTeste`: nível de significância usado para calcular os níveis críticos.
-- `CalcularDeltaTicks`: habilita o cálculo do delta por ticks.
-- `MaxBarrasTicks`: máximo de candles recentes consultados para o delta.
-- `BarrasTicksPorVez`: limite de candles de ticks carregados em cada chamada.
-- `MaxBarrasHistorico`: limita o histórico calculado do VFL; `0` usa todo o histórico.
-- `UsarVolumeRealVFL`: usa volume real em vez de volume de ticks no VFL.
-- `MostrarPainel`: exibe os valores atuais no gráfico.
+- `JanelaEstatistica`: maximum number of observations used for the Z-score.
+- `AlfaTeste`: significance level used to calculate the critical values.
+- `CalcularDeltaTicks`: enables tick-based delta calculation.
+- `MaxBarrasTicks`: maximum number of recent candles queried for the delta.
+- `BarrasTicksPorVez`: maximum number of candles whose ticks are loaded per call.
+- `MaxBarrasHistorico`: limits the VFL calculation history; `0` uses all available history.
+- `UsarVolumeRealVFL`: uses real volume instead of tick volume for the VFL.
+- `MostrarPainel`: displays the current values on the chart.
 
-O resultado do delta depende da disponibilidade de ticks e da classificação BUY/SELL fornecida pelo broker.
+Delta results depend on tick availability and the BUY/SELL classification provided by the broker.
